@@ -10,7 +10,7 @@ jobs:
     name: job to test expressions
     runs-on: ubuntu-latest
     env:
-        aBoolean: ${{ false }}
+        aBoolean: ${{ false}}
         aNull: ${{ null}}
         aString: This is a string
         aNumber: ${{ 43 }}
@@ -18,14 +18,17 @@ jobs:
         - name: test null
           if: (env.aNull == null)
           run: echo this variable is null
-        - name: test boolean
+        - name: test boolean false
           if: ${{fromJSON(env.aBoolean)}}
-          run: echo this jib won't run as our vqariable is false
+          run: echo this job won't run as our variable is false
+        - name: test boolean true
+          if: ${{fromJSON(!env.aBoolean)}}
+          run: echo this job run since its a contradiction and value is true
         - name: contains function
           if: ${{ contains(env.aString, 'this') }}
           run: |
            echo "our string var contains the world this"
-           echo "but here is a typo that will make this step fail"
+           echos "but here is a typo that will make this step fail"
         - name: test status check and format function
           if: ${{ failure() }}
           env:
@@ -38,7 +41,7 @@ jobs:
           run: sleep 60
         - name: test cancel status check
           if: ${{ cancelled() }}
-          run: echo " this job runs if a workflow is cancelled, ity can also be used for clean-up scripts"         
+          run: echo " this job runs if a workflow is cancelled, it can also be used for clean-up scripts"         
   test_variables:
     if: (github.event_name == 'pull_request')
     env:
