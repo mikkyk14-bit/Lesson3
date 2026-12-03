@@ -10,7 +10,7 @@ jobs:
     name: job to test expressions
     runs-on: ubuntu-latest
     env:
-        aBoolean: ${{ false}}
+        aBoolean: ${{ false}} 
         aNull: ${{ null}}
         aString: This is a string
         aNumber: ${{ 43 }}
@@ -20,11 +20,9 @@ jobs:
           run: echo this variable is null
         - name: test boolean false
           if: ${{fromJSON(env.aBoolean)}}
-          run: echo this job won't run as our variable is false
-          env:
-            aBoolean: ${{ true}} 
+          run: echo "this job won't run as our variable is false"           
         - name: test boolean true
-          if: ${{fromJSON(env.aBoolean)}}
+          if: ${{!fromJSON(env.aBoolean)}}
           run: echo this job run since its a contradiction and value is true
         - name: contains function
           if: ${{ contains(env.aString, 'this') }}
