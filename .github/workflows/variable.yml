@@ -1,4 +1,4 @@
-name: variablke and secrets
+name: variables and secrets
 env:
   WF_VAR: "Workflow level variable"
 on:
